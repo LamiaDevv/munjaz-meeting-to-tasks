@@ -1,0 +1,220 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "Alexandria", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tool-jira: var(--tool-jira);
+  --color-tool-asana: var(--tool-asana);
+  --color-tool-trello: var(--tool-trello);
+  --color-tool-notion: var(--tool-notion);
+  --shadow-panel: var(--panel-shadow);
+  --shadow-float: var(--float-shadow);
+  --animate-enter: enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-task: task-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.976 0.009 105);
+  --foreground: oklch(0.255 0.028 165);
+  --card: oklch(0.997 0.003 100);
+  --card-foreground: oklch(0.255 0.028 165);
+  --popover: oklch(0.997 0.003 100);
+  --popover-foreground: oklch(0.255 0.028 165);
+  --primary: oklch(0.35 0.064 163);
+  --primary-foreground: oklch(0.985 0.009 110);
+  --secondary: oklch(0.948 0.016 125);
+  --secondary-foreground: oklch(0.35 0.064 163);
+  --muted: oklch(0.954 0.011 110);
+  --muted-foreground: oklch(0.535 0.025 155);
+  --accent: oklch(0.91 0.07 126);
+  --accent-foreground: oklch(0.31 0.055 158);
+  --destructive: oklch(0.57 0.19 28);
+  --destructive-foreground: oklch(0.98 0.008 100);
+  --success: oklch(0.91 0.055 155);
+  --success-foreground: oklch(0.4 0.09 158);
+  --warning: oklch(0.94 0.055 80);
+  --warning-foreground: oklch(0.51 0.11 65);
+  --border: oklch(0.899 0.016 115);
+  --input: oklch(0.885 0.017 115);
+  --ring: oklch(0.58 0.075 158);
+  --tool-jira: oklch(0.52 0.17 259);
+  --tool-asana: oklch(0.58 0.19 15);
+  --tool-trello: oklch(0.5 0.13 238);
+  --tool-notion: oklch(0.36 0.025 160);
+  --panel-shadow:
+    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
+    0 16px 45px -28px color-mix(in oklab, var(--foreground) 24%, transparent);
+  --float-shadow: 0 22px 70px -18px color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.19 0.022 160);
+  --foreground: oklch(0.96 0.009 110);
+  --card: oklch(0.23 0.025 160);
+  --card-foreground: oklch(0.96 0.009 110);
+  --popover: oklch(0.23 0.025 160);
+  --popover-foreground: oklch(0.96 0.009 110);
+  --primary: oklch(0.79 0.105 137);
+  --primary-foreground: oklch(0.24 0.04 160);
+  --secondary: oklch(0.29 0.03 158);
+  --secondary-foreground: oklch(0.95 0.015 120);
+  --muted: oklch(0.28 0.022 158);
+  --muted-foreground: oklch(0.72 0.02 140);
+  --accent: oklch(0.32 0.05 145);
+  --accent-foreground: oklch(0.9 0.07 130);
+  --destructive: oklch(0.66 0.18 25);
+  --destructive-foreground: oklch(0.98 0.008 100);
+  --success: oklch(0.3 0.055 155);
+  --success-foreground: oklch(0.84 0.09 150);
+  --warning: oklch(0.32 0.045 75);
+  --warning-foreground: oklch(0.85 0.1 80);
+  --border: oklch(0.35 0.025 155);
+  --input: oklch(0.4 0.03 155);
+  --ring: oklch(0.7 0.08 145);
+  --tool-jira: oklch(0.75 0.13 255);
+  --tool-asana: oklch(0.76 0.14 15);
+  --tool-trello: oklch(0.73 0.12 235);
+  --tool-notion: oklch(0.88 0.015 150);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes task-enter {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 32%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    background: var(--color-card);
+    box-shadow: var(--panel-shadow);
+  }
+  .control {
+    border: 1px solid var(--color-input);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+  .control:hover {
+    border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+  }
+  .control:focus {
+    border-color: var(--ring);
+  }
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    color: var(--color-muted-foreground);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+  .icon-button:hover {
+    color: var(--color-foreground);
+    background: var(--color-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
